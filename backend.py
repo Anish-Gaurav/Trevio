@@ -46,6 +46,8 @@ def get_database_url():
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 if not GROQ_API_KEY:
     raise ValueError("GROQ_API_KEY is missing. Please add it to your .env file.")
+def clip(text, n):
+    return str(text)[:n]
 
 
 # =========================
@@ -53,9 +55,10 @@ if not GROQ_API_KEY:
 # =========================
 
 llm = ChatGroq(
-    model="openai/gpt-oss-120b",
+    model=“openai/gpt-oss-120b”,
     api_key=GROQ_API_KEY,
-    max_retries=5
+    max_tokens=2000,
+    max_retries=6
 )
 
 
@@ -73,9 +76,9 @@ class TravelState(TypedDict):
     weather_results: str
 
 
-# =========================
-# Flight Agent
-# =========================
+
+# # Flight Agent
+
 
 # def flight_agent(state: TravelState):
 #     query = state["user_query"]
@@ -198,7 +201,7 @@ def hotel_agent(state: TravelState):
 
 
 
-# =========================
+
 # Weather Agent
 # =========================
 
@@ -243,14 +246,23 @@ Create a complete travel itinerary.
 User Query:
 {state['user_query']}
 
+# Flight Results:
+# {state['flight_results']}
+
+# Hotel Results:
+# {state['hotel_results']}
+
+# Weather Results:
+# {state['weather_results']}
+
 Flight Results:
-{state['flight_results']}
+{clip(state[‘flight_results’], 2000)}
 
 Hotel Results:
-{state['hotel_results']}
+{clip(state[‘hotel_results’], 3000)}
 
 Weather Results:
-{state['weather_results']}
+{clip(state[‘weather_results’], 1500)}
 
 Make the itinerary practical, budget-aware, and easy to follow.
 """
@@ -279,18 +291,28 @@ Generate the final travel response for the user.
 User Request:
 {state['user_query']}
 
+# Flights:
+# {state['flight_results']}
+
+# Hotels:
+# {state['hotel_results']}
+
+# Weather:
+# {state['weather_results']}
+
+# Itinerary:
+# {state['itinerary']}
 Flights:
-{state['flight_results']}
+{clip(state[‘flight_results’], 1200)}
 
 Hotels:
-{state['hotel_results']}
+{clip(state[‘hotel_results’], 1200)}
 
 Weather:
-{state['weather_results']}
+{clip(state[‘weather_results’], 800)}
 
 Itinerary:
-{state['itinerary']}
-
+{clip(state[‘itinerary’], 3500)}
 Format the final answer beautifully using these sections:
 
 1. Trip Summary
