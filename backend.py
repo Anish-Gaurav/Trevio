@@ -55,7 +55,7 @@ def clip(text, n):
 # =========================
 
 llm = ChatGroq(
-    model=“openai/gpt-oss-120b”,
+    model="openai/gpt-oss-120b",
     api_key=GROQ_API_KEY,
     max_tokens=2000,
     max_retries=6
@@ -256,13 +256,13 @@ User Query:
 # {state['weather_results']}
 
 Flight Results:
-{clip(state[‘flight_results’], 2000)}
+{clip(state['flight_results'], 2000)}
 
 Hotel Results:
-{clip(state[‘hotel_results’], 3000)}
+{clip(state['hotel_results'], 3000)}
 
 Weather Results:
-{clip(state[‘weather_results’], 1500)}
+{clip(state['weather_results'], 1500)}
 
 Make the itinerary practical, budget-aware, and easy to follow.
 """
@@ -303,16 +303,16 @@ User Request:
 # Itinerary:
 # {state['itinerary']}
 Flights:
-{clip(state[‘flight_results’], 1200)}
+{clip(state['flight_results'], 1200)}
 
 Hotels:
-{clip(state[‘hotel_results’], 1200)}
+{clip(state['hotel_results'], 1200)}
 
 Weather:
-{clip(state[‘weather_results’], 800)}
+{clip(state['weather_results'], 800)}
 
 Itinerary:
-{clip(state[‘itinerary’], 3500)}
+{clip(state['itinerary'], 3500)}
 Format the final answer beautifully using these sections:
 
 1. Trip Summary
