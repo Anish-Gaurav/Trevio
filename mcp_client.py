@@ -45,7 +45,7 @@ client = MultiServerMCPClient(
             }
         },
 
-         “weather”: {
+         "weather": {
     “transport”: “stdio”,
     “command”: sys.executable,
     “args”: [os.path.join(BASE_DIR, “custom_weather_mcp_server.py”)],
